@@ -46,8 +46,6 @@ const val AHK_DEFAULT_HOMEPATH = """C:\Program Files\AutoHotkey"""
 
 /**
  * Controls how the AutoHotkey Sdk type will look and work in the IDE. Registered in plugin.xml
- *
- * NOTE: If you need to pass an instance of this class to an IntelliJ API, you must call [getInstance]
  */
 class AhkSdkType : SdkType("AutoHotkeySDK") {
     private val keyAhkExeName = DataKey.create<String>("chosenAhkExeName")
@@ -192,8 +190,8 @@ class AhkSdkType : SdkType("AutoHotkeySDK") {
                     AhkSdkAdditionalData(chosenExeName),
                     generateAhkSdkNameBasedOn(chosenExeVersion),
                 )
-            newlyCreatedSdk!!.sdkModificator.run {
-                versionString = getVersionString(newlyCreatedSdk!!)
+            newlyCreatedSdk.sdkModificator.run {
+                versionString = getVersionString(newlyCreatedSdk)
                 WriteAction.run<Throwable>(::commitChanges)
             }
         }

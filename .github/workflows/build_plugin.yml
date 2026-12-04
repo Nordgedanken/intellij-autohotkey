@@ -101,7 +101,6 @@ jobs:
   # Requires build job to be passed
   verify:
     name: Verify
-    if: false
     needs: build
     runs-on: ubuntu-latest
     steps:

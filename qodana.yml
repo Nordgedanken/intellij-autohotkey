@@ -3,9 +3,7 @@
 ####################################################################################################################
 
 version: "1.0"
-linter: qodana-jvm
+linter: qodana-jvm-community
 projectJDK: "21"
 profile:
   name: qodana.recommended
-include:
-- name: CheckDependencyLicenses

@@ -6,8 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+
+
+## [0.12.0] - 2026-12-29
+(compatibility: 2026.* - infinite)
+### Added
 - Support .ah2 file extension
-- Initial support for v2 language parsing
+- Initial support for v2 language parsing (line comment, hotstring, hotkey, directive, assignments)
 
 
 ## [0.11.0] - 2026-11-11
