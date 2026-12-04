@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.12.0] - 2026-12-05
 ### Added
 - Support .ah2 file extension
-- Initial support for v2 language parsing (line comment, hotstring, hotkey, directive, assignments)
+- Initial support for v2 language parsing (line comment, hotstring, hotkey, directive, assignments, function declarations)
 
 
 ## [0.11.0] - 2026-11-11

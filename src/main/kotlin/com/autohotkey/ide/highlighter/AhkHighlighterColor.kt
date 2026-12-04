@@ -20,6 +20,8 @@ enum class AhkHighlighterColor(
     HOTKEY("Labels//Hotkey", DefaultColors.FUNCTION_DECLARATION),
     HOTSTRING("Labels//Hotstring", DefaultColors.FUNCTION_DECLARATION),
 
+    FUNCTION_DECLARATION("Functions//Function Declaration", DefaultColors.FUNCTION_DECLARATION),
+
     DIRECTIVE("Directive", DefaultColors.METADATA),
     ;
 
