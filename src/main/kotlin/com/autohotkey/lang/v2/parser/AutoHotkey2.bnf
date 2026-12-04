@@ -58,7 +58,7 @@ Directive ::= '#' IDENTIFIER
 
 // Variable assignment. The expression is just a run of words for now and will be parsed in more detail later.
 // Hotkeys/hotstrings can't contain a single : so there's no ambiguity with them
-Assignment_stmt ::= WS_HOZ? Variable WS_HOZ? ':=' Expression?
+Assignment_stmt ::= WS_HOZ? Variable WS_HOZ? ':=' WS_HOZ? Expression?
 Variable ::= IDENTIFIER
 Expression ::= Word+
 
