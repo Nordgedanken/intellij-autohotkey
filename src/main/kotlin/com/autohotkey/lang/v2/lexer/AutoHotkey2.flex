@@ -45,6 +45,10 @@ IDENTIFIER=\w+
     "#" { return HASH; }
     "," { return COMMA; }
     "`" { return BACKTICK; }
+    "(" { return LPAREN; }
+    ")" { return RPAREN; }
+    "{" { return LBRACE; }
+    "}" { return RBRACE; }
     "::" { return COLONCOLON; }
     ":=" { return COLONEQUAL; }
     ":" { return COLON; }

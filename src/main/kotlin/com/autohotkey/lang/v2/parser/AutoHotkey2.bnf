@@ -21,6 +21,10 @@
     COLON       = ':'
     COLONEQUAL  = ':='
     BACKTICK    = '`'
+    LPAREN      = '('
+    RPAREN      = ')'
+    LBRACE      = '{'
+    RBRACE      = '}'
 
     //generic
     WS_HOZ="regexp:\p{Blank}+"
@@ -38,7 +42,7 @@
 
 Ahk2File ::= Item*
 private Item ::= Statement | LINE_COMMENT | CRLF
-private Statement ::= Hotstring_stmt | Hotkey_stmt | Assignment_stmt | Directive_stmt | Word+
+private Statement ::= Function_decl | Hotstring_stmt | Hotkey_stmt | Assignment_stmt | Directive_stmt | Word+
 
 // Following may only start a line, after optional whitespace.
 // Hotkeys must be checked before directives since hotkeys can begin with a # (eg "#a::")
@@ -50,7 +54,7 @@ private Hotstring_char ::= '#' | ',' | '`' | CHAR_SPECIAL | IDENTIFIER | WS_HOZ
 // We don't check that it is a valid key. An annotator can do that.
 Hotkey_stmt ::= WS_HOZ? Hotkey Word*
 Hotkey ::= Hotkey_char (WS_HOZ? Hotkey_char)* '::'
-private Hotkey_char ::= '#' | ',' | '`' | CHAR_SPECIAL | IDENTIFIER
+private Hotkey_char ::= '#' | ',' | '`' | '(' | ')' | '{' | '}' | CHAR_SPECIAL | IDENTIFIER
 
 // v2 requires whitespace between the name and its params (no "#Name, param"). We don't check that the name is real.
 Directive_stmt ::= WS_HOZ? Directive (WS_HOZ Word*)? End_of_stmt
@@ -61,6 +65,19 @@ Directive ::= '#' IDENTIFIER
 Assignment_stmt ::= WS_HOZ? Variable WS_HOZ? ':=' WS_HOZ? Expression?
 Variable ::= IDENTIFIER
 Expression ::= Word+
+
+// Function declaration, eg "Add(x, y) { return x + y }". The brace may be on the next line.
+// Parameters and the body are just runs of tokens for now (nested parens in a default value are not supported).
+// The name isn't checked, so a top-level "if (x) {" is currently also treated as a declaration.
+Function_decl ::= WS_HOZ? Function_name '(' Param_list ')' Function_gap Function_body
+Function_name ::= IDENTIFIER
+Param_list ::= Param_token*
+private Param_token ::= !')' Word
+private Function_gap ::= (WS_HOZ | CRLF | LINE_COMMENT)*
+Function_body ::= Block
+Block ::= '{' Block_item* '}'
+private Block_item ::= Block | LINE_COMMENT | CRLF | Block_word
+private Block_word ::= !('{' | '}') Word
 
 private Word ::= ':=' | ':' | '::' | Hotkey_char | WS_HOZ
 private End_of_stmt ::= &(CRLF | LINE_COMMENT) | <<eof>>

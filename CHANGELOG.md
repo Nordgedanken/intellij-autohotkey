@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- More support for v2 language parsing (function declarations)
 
 
 ## [0.12.0] - 2026-12-29
