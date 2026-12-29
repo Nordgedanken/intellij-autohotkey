@@ -241,6 +241,12 @@ fun setClassesToIncludeInCoverageCheck(classDirectories: ConfigurableFileCollect
             "**/autohotkey/sdk/ui/**",
             "**/autohotkey/project/configurable/**",
             "**/autohotkey/project/settings/ui/**",
+            // Grammar-Kit generated psi classes. They only contain boilerplate (constructors/visitor dispatch) and are
+            // loaded by the IDE test classloader, so jacoco can't see them being used
+            "**/autohotkey/lang/psi/impl/**",
+            "**/autohotkey/lang/v2/psi/impl/**",
+            "**/autohotkey/lang/psi/AhkVisitor*",
+            "**/autohotkey/lang/v2/psi/Ahk2Visitor*",
         )
 
     // files listed here can't be tested, but the package wasn't excluded since other files within it can be tested

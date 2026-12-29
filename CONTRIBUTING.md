@@ -42,6 +42,8 @@ _All packages listed below are prefixed with `src\main\kotlin\de\nordgedanken\au
 | Syntax Highlighting - simple (requires token lexer)                                 | `ide.highlighter.AhkSyntaxHighlighter`  |
 | Syntax Highlighting - advanced (requires parser)                                    | `ide.highlighter.AhkHighlightAnnotator` |
 
+Note: v2 equivalents of these will be named `Ahk2...` and/or live in a `/v2` folder in the repo
+
 #### IDE Actions-related Features
 | Feature                                                 | Location                                                |
 |---------------------------------------------------------|---------------------------------------------------------|
